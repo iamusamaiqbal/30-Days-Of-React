@@ -32,8 +32,10 @@ button{font:inherit;color:inherit}
 .wrap{max-width:1240px;margin-inline:auto;width:100%;position:relative;z-index:2}
 .fit{width:100%}
 .cap{font:500 11px/1.4 var(--f-sans);letter-spacing:.32em;text-transform:uppercase}
-.mark{display:grid;place-items:center;flex:none;box-sizing:border-box;border:1px solid currentColor;border-radius:50%;container-type:size;font-family:var(--f-serif);font-weight:500;line-height:1}
-.mark::before{content:"B";font-size:58cqh;transform:translateY(2%)}
+/* Brand mark: a calligrapher's red stamp with the Arabic letter Ba */
+.mark{--stamp:#b5432a;display:grid;place-items:center;flex:none;box-sizing:border-box;container-type:size;background:var(--stamp);border-radius:6%;transform:rotate(-4deg);position:relative}
+.mark::after{content:"";position:absolute;inset:6%;border:max(1px,calc(var(--mk,40px)*.03)) solid #f6e9dd;border-radius:3%;pointer-events:none}
+.mark::before{content:"\0628";font:700 60cqh/1 "Aref Ruqaa",var(--f-ar);color:#f6e9dd;transform:translateY(-6%)}
 .nuqta{display:inline-block;width:.5em;height:.5em;background:currentColor;transform:rotate(45deg) scaleY(.8);border-radius:1px}
 .screen{min-height:100svh;display:flex;flex-direction:column;justify-content:center;scroll-snap-align:start;scroll-snap-stop:always;padding-block:calc(88px + env(safe-area-inset-top,0px)) 30px;position:relative;overflow:hidden}
 .night{background:var(--ink);color:var(--paper)}
