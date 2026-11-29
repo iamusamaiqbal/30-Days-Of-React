@@ -6,7 +6,7 @@ import {
   inMemoryPersistence, createUserWithEmailAndPassword, type User,
 } from "firebase/auth";
 import { initializeApp, getApps } from "firebase/app";
-import { db, OWNER_UID, firebaseConfig, usingEmulators } from "./firebase";
+import { db, isOwnerUid, firebaseConfig, usingEmulators } from "./firebase";
 import { auth } from "./auth";
 import { ProductSchema, ProductFields, OrderSchema, AdminSchema, type Product, type Order, type Admin, type Status } from "./schemas";
 import { STARTER_PRODUCTS } from "./catalog";
@@ -48,7 +48,7 @@ export async function setStudioNote(id: string, studioNote: string) { await upda
 export type Session = { uid: string; email: string; owner: boolean };
 const adminCache = new Map<string, boolean>();
 async function isAdmin(u: User): Promise<boolean> {
-  if (u.uid === OWNER_UID) return true;
+  if (isOwnerUid(u.uid)) return true;
   if (adminCache.has(u.uid)) return adminCache.get(u.uid)!;
   let ok = false;
   try { ok = (await getDoc(doc(db, "admins", u.uid))).exists(); } catch { ok = false; }
@@ -57,7 +57,7 @@ async function isAdmin(u: User): Promise<boolean> {
 export function watchSession(cb: (s: Session | null) => void): () => void {
   return onAuthStateChanged(auth, async u => {
     if (!u) return cb(null);
-    cb((await isAdmin(u)) ? { uid: u.uid, email: u.email ?? "", owner: u.uid === OWNER_UID } : null);
+    cb((await isAdmin(u)) ? { uid: u.uid, email: u.email ?? "", owner: isOwnerUid(u.uid) } : null);
   });
 }
 export class NotAdminError extends Error { code = "not_admin"; }

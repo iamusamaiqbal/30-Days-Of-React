@@ -13,7 +13,12 @@ export const firebaseConfig = {
 };
 
 /* The studio owner: always an admin and the only account that can change the team. Must match firestore.rules. */
-export const OWNER_UID = "nSHXZzEjzrRZHyMMKeZJLOzuwLv1";
+/* Studio owners (Firebase Auth UIDs): always admins, and the only accounts that can change the team.
+   Must match isOwner() in firestore.rules (a unit test checks they agree). */
+export const OWNER_UIDS: readonly string[] = [
+  "nSHXZzEjzrRZHyMMKeZJLOzuwLv1",
+];
+export const isOwnerUid = (uid: string) => OWNER_UIDS.includes(uid);
 
 export const usingEmulators = import.meta.env.VITE_USE_EMULATORS === "true";
 

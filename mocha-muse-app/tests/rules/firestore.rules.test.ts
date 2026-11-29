@@ -3,7 +3,8 @@ import { initializeTestEnvironment, assertFails, assertSucceeds, type RulesTestE
 import { doc, getDoc, setDoc, addDoc, updateDoc, deleteDoc, collection, getDocs, query, where, setLogLevel } from "firebase/firestore";
 import { afterAll, beforeAll, beforeEach, describe, it } from "vitest";
 
-const OWNER = "nSHXZzEjzrRZHyMMKeZJLOzuwLv1";
+import { OWNER_UIDS } from "../../src/lib/firebase";
+const OWNER = OWNER_UIDS[0]!;
 let env: RulesTestEnvironment;
 
 const product = (over: object = {}) => ({ img: "builtin:0", title: "With Hardship, Ease", price: 3000, ar: "", tr: "", ref: "", alt: "", visible: true, created: 1, ...over });
@@ -110,6 +111,14 @@ describe("team", () => {
     await assertFails(setDoc(doc(owner(), "admins/x"), { ...entry, addedBy: "someone-else" }));
     await assertFails(deleteDoc(doc(helper(), "admins/newbie")));
     await assertSucceeds(deleteDoc(doc(owner(), "admins/newbie")));
+  });
+  it("every listed owner can manage the team and read orders", async () => {
+    for (const uid of OWNER_UIDS) {
+      const db = env.authenticatedContext(uid).firestore();
+      await assertSucceeds(setDoc(doc(db, "admins/by-" + uid), { email: "x@example.com", added: Date.now(), addedBy: uid }));
+      await assertSucceeds(deleteDoc(doc(db, "admins/by-" + uid)));
+      await assertSucceeds(getDocs(collection(db, "orders")));
+    }
   });
   it("admins can see the team, others cannot", async () => {
     await assertSucceeds(getDocs(collection(helper(), "admins")));

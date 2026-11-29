@@ -7,8 +7,10 @@ service cloud.firestore {
 
     function signedIn() { return request.auth != null; }
 
-    // The studio owner: always an admin, and the only account that can change the team. Must match OWNER_UID in src/lib/firebase.ts.
-    function isOwner() { return signedIn() && request.auth.uid == "nSHXZzEjzrRZHyMMKeZJLOzuwLv1"; }
+    // Studio owners: always admins, and the only accounts that can change the team. Must match OWNER_UIDS in src/lib/firebase.ts.
+    function isOwner() { return signedIn() && request.auth.uid in [
+      "nSHXZzEjzrRZHyMMKeZJLOzuwLv1"
+    ]; }
 
     function isAdmin() {
       return isOwner() || (signedIn() && exists(/databases/$(database)/documents/admins/$(request.auth.uid)));
