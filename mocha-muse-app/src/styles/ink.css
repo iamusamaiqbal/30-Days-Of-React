@@ -337,3 +337,4 @@ footer .mark{width:40px;height:40px}
 button:disabled{opacity:.55;cursor:wait}
 .loading{padding:40px;text-align:center;color:#6a5d52}
 .err-banner{background:#f4d9d2;color:#8e2f1c;padding:10px 14px;margin-bottom:16px;font-size:14px}
+.crash{min-height:100svh;display:grid;place-content:center;gap:14px;text-align:center;padding:24px;background:var(--paper);color:var(--ink)}.crash h2{margin:0}.crash p{margin:0 0 6px;color:#6a5d52}

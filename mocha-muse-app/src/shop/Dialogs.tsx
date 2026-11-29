@@ -61,16 +61,19 @@ export function OrderDialog({ target, products, onClose }: { target: OrderTarget
 
   useEffect(() => {
     if (!target) return;
-    setDone(null); setErrors({}); setPick(products[0]?.id ?? "__custom");
+    setDone(null); setErrors({}); setPick("");
     try { const s = JSON.parse(localStorage.getItem(SAVED) || "null"); if (s) setF(v => ({ ...v, ...s })); } catch { /* storage unavailable */ }
     setTimeout(() => firstRef.current?.focus(), 60);
-  }, [target, products]);
+  }, [target]);
 
   if (!target) return <div className={"om"} aria-hidden="true" />;
 
+  // Until the customer picks, default to the first painting (or a custom piece when there are none).
+  const picked = products.find(p => p.id === pick) ?? (pick === "__custom" ? undefined : products[0]);
+  const pickId = picked ? picked.id : "__custom";
   const chosen: OrderTarget = target.kind !== "pick" ? target
-    : pick === "__custom" ? { kind: "custom", design: { words: "To be discussed", ink: "Your choice" } }
-    : { kind: "ready", product: products.find(p => p.id === pick)! };
+    : picked ? { kind: "ready", product: picked }
+    : { kind: "custom", design: { words: "To be discussed", ink: "Your choice" } };
 
   const item = chosen.kind === "ready"
     ? { kind: "ready" as const, productId: chosen.product.id.startsWith("builtin") ? "" : chosen.product.id, title: chosen.product.title,
@@ -119,7 +122,7 @@ export function OrderDialog({ target, products, onClose }: { target: OrderTarget
             <h3 id="omTitle">Your order</h3>
             {target.kind === "pick" && (
               <div className="fld full" style={{ marginBottom: 14 }}><label htmlFor="omPick">Which piece?</label>
-                <select id="omPick" value={pick} onChange={e => setPick(e.target.value)}>
+                <select id="omPick" value={pickId} onChange={e => setPick(e.target.value)}>
                   {products.map(p => <option key={p.id} value={p.id}>{p.title} · {rs(p.price)}</option>)}
                   <option value="__custom">A custom piece (describe it in the notes)</option>
                 </select></div>
