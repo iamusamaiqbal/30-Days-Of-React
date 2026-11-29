@@ -39,7 +39,7 @@ export function ShopPage() {
     <>
       <a className="skip" href="#works">Skip to the paintings</a>
       <header className="nav pad" ref={navRef}>
-        <a className="home" href="#hero" aria-label="Mocha Muse home"><span className="mark" aria-hidden="true" /><b>MOCHA MUSE</b></a>
+        <a className="home" href="#hero" aria-label="Brownique home"><span className="mark" aria-hidden="true" /><b>BROWNIQUE</b></a>
         <nav aria-label="Main"><a href="#story">Studio</a><a href="#works">Works</a><a href="#custom">Custom</a><a className="o" href="#order">Order</a></nav>
       </header>
 
@@ -53,7 +53,7 @@ export function ShopPage() {
             <div className="wrap hero-grid">
               <div>
                 <span className="cap" style={{ color: "var(--sepia)" }}>Hand-painted Arabic calligraphy</span>
-                <h1>Mocha <em>Muse</em></h1>
+                <h1>Brownique</h1>
                 <svg className="stroke" viewBox="0 0 340 28" preserveAspectRatio="none" aria-hidden="true"><path pathLength={1} d="M4 18 C60 2, 120 26, 180 12 S 290 4, 336 16" /></svg>
                 <p className="lede">Every stroke made by hand, with ink, gold and patience. Verses on canvas, ready to hang or painted to your words.</p>
                 <div className="btns"><a className="btn fill" href="#works">See the works <span aria-hidden="true">→</span></a><a className="btn" href="#custom">Write your own</a></div>
@@ -73,7 +73,7 @@ export function ShopPage() {
               <div>
                 <span className="cap" style={{ color: "#c99b74" }}>The studio</span>
                 <h2>Every canvas deserves <em>a story.</em></h2>
-                <p className="lede">Mocha Muse paints Qur’anic verses and meaningful words by hand, one stroke at a time. Each piece is made once, for one home, to bring warmth and calm to your walls.</p>
+                <p className="lede">Brownique paints Qur’anic verses and meaningful words by hand, one stroke at a time. Each piece is made once, for one home, to bring warmth and calm to your walls.</p>
                 <ul className="facts">
                   <li><i className="nuqta" /><span><b>Hand-painted.</b>Never printed, never copied.</span></li>
                   <li><i className="nuqta" /><span><b>From Rs 2,000.</b>Ready-made pieces to hang today.</span></li>
@@ -99,7 +99,7 @@ export function ShopPage() {
           </div>
         </section>
         <footer className="pad">
-          <a className="home" href="#hero" aria-label="Mocha Muse, back to top"><span className="mark" aria-hidden="true" />MOCHA MUSE</a>
+          <a className="home" href="#hero" aria-label="Brownique, back to top"><span className="mark" aria-hidden="true" />BROWNIQUE</a>
           <span>Thank you for being part of our little creative world.</span>
           <span>© {new Date().getFullYear()} · <Link className="admin-link" to="/admin">Admin</Link></span>
         </footer>

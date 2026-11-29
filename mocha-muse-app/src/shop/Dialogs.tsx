@@ -142,7 +142,7 @@ export function OrderDialog({ target, products, onClose }: { target: OrderTarget
                 {fld("address", "Delivery address", <textarea id="o-address" autoComplete="street-address" maxLength={600} value={f.address} onChange={set("address")} />, true)}
                 {fld("notes", "Notes (optional)", <textarea id="o-notes" maxLength={1300} placeholder="Colours, a name to add, a date you need it by…" value={f.notes} onChange={set("notes")} />, true)}
               </div>
-              <p className="note">Mocha Muse will message you to confirm the price and delivery time before anything is painted.</p>
+              <p className="note">Brownique will message you to confirm the price and delivery time before anything is painted.</p>
               <div className="actions"><button className="btn fill" type="submit" disabled={sending}>{sending ? "Sending…" : "Send order"} <span aria-hidden="true">→</span></button></div>
             </form>
           </div>

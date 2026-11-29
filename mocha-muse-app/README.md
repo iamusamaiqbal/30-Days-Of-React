@@ -1,6 +1,6 @@
-# Mocha Muse: shop and studio admin
+# Brownique: shop and studio admin
 
-The Mocha Muse "Ink" shop rebuilt in **React + Vite + TypeScript**. It runs on Firebase's free Spark plan: Hosting, Firestore and Authentication, with no Cloud Functions or Cloud Storage.
+The Brownique "Ink" shop (formerly Mocha Muse) rebuilt in **React + Vite + TypeScript**. It runs on Firebase's free Spark plan: Hosting, Firestore and Authentication, with no Cloud Functions or Cloud Storage.
 
 - `/` is the shop: the paintings, custom orders, and the order form.
 - `/admin` is the studio. Sign-in, orders, products and the Team page (Team is owner only). The admin code and the sign-in SDK load only on this page.

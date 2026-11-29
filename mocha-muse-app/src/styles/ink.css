@@ -32,7 +32,8 @@ button{font:inherit;color:inherit}
 .wrap{max-width:1240px;margin-inline:auto;width:100%;position:relative;z-index:2}
 .fit{width:100%}
 .cap{font:500 11px/1.4 var(--f-sans);letter-spacing:.32em;text-transform:uppercase}
-.mark{display:block;background:currentColor;-webkit-mask:url("../assets/logo.png") center/contain no-repeat;mask:url("../assets/logo.png") center/contain no-repeat}
+.mark{display:grid;place-items:center;flex:none;box-sizing:border-box;border:1px solid currentColor;border-radius:50%;container-type:size;font-family:var(--f-serif);font-weight:500;line-height:1}
+.mark::before{content:"B";font-size:58cqh;transform:translateY(2%)}
 .nuqta{display:inline-block;width:.5em;height:.5em;background:currentColor;transform:rotate(45deg) scaleY(.8);border-radius:1px}
 .screen{min-height:100svh;display:flex;flex-direction:column;justify-content:center;scroll-snap-align:start;scroll-snap-stop:always;padding-block:calc(88px + env(safe-area-inset-top,0px)) 30px;position:relative;overflow:hidden}
 .night{background:var(--ink);color:var(--paper)}

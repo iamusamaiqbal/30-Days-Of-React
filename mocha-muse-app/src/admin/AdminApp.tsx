@@ -24,7 +24,7 @@ export function AdminApp() {
   const [toast, toastEl] = useToast();
   const [newCount, setNewCount] = useState(0);
   useEffect(() => store.watchSession(setSession), []);
-  useEffect(() => { document.title = "Studio admin · Mocha Muse"; return () => { document.title = "Mocha Muse"; }; }, []);
+  useEffect(() => { document.title = "Studio admin · Brownique"; return () => { document.title = "Brownique"; }; }, []);
   useEffect(() => { if (view === "team" && session && !session.owner) setView("orders"); }, [view, session]);
   // small screens: the sidebar becomes a drawer opened from the menu button
   const [menuOpen, setMenuOpen] = useState(false);
@@ -53,7 +53,7 @@ export function AdminApp() {
         </header>
         <div className={"ad-scrim" + (menuOpen ? " on" : "")} onClick={() => setMenuOpen(false)} aria-hidden="true" />
         <aside className={"side" + (menuOpen ? " open" : "")} id="adSide">
-          <div className="brand"><span className="mark" aria-hidden="true" /><span>MOCHA MUSE</span>
+          <div className="brand"><span className="mark" aria-hidden="true" /><span>BROWNIQUE</span>
             <button type="button" className="close-side" aria-label="Close menu" onClick={() => { setMenuOpen(false); menuBtn.current?.focus(); }}>✕</button></div>
           {tabs.map(([v, l]) => (
             <button key={v} type="button" aria-current={view === v ? "page" : undefined} onClick={() => { setView(v); setMenuOpen(false); }}>
@@ -196,7 +196,7 @@ function OrderPanel({ order, onClose, onChanged }: { order: Order | null; onClos
         <div className="fld"><label htmlFor="opNote">Studio note</label><textarea id="opNote" maxLength={2000} value={note} onChange={e => setNote(e.target.value)} placeholder="Agreed price, size, delivery date…" /></div>
         <div style={{ display: "flex", gap: 10, marginTop: 14, flexWrap: "wrap" }}>
           <button className="btn fill sm" type="button" onClick={async () => { try { await store.setStudioNote(o.id, note); await onChanged("Note saved"); } catch { await onChanged("Couldn’t save the note."); } }}>Save note</button>
-          {digits.length >= 8 && <a className="btn sm" target="_blank" rel="noopener noreferrer" href={`https://wa.me/${digits}?text=${encodeURIComponent(`Assalamu alaikum ${o.name}, this is Mocha Muse about your order ${o.no} (${o.title}).`)}`}>Message on WhatsApp</a>}
+          {digits.length >= 8 && <a className="btn sm" target="_blank" rel="noopener noreferrer" href={`https://wa.me/${digits}?text=${encodeURIComponent(`Assalamu alaikum ${o.name}, this is Brownique about your order ${o.no} (${o.title}).`)}`}>Message on WhatsApp</a>}
         </div>
       </>}
     </aside>
