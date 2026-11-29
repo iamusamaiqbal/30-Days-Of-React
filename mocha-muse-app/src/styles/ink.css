@@ -249,6 +249,7 @@ footer .mark{width:40px;height:40px}
 .ad .side button:hover,.ad .side a:hover{background:rgba(242,236,225,.08);color:var(--paper)}
 .ad .side button[aria-current="page"]{background:var(--paper);color:var(--ink)}
 .ad .side .badge{min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:var(--vermilion);color:#fff;font-size:12px;display:grid;place-items:center}
+.ad .ad-top,.ad .ad-scrim,.ad .side .close-side{display:none}
 .ad .side .spacer{flex:1}
 .ad .side .who{padding:10px 12px;font-size:12px;color:rgba(242,236,225,.5);border-top:1px solid rgba(242,236,225,.12);margin-top:6px}
 .ad .main{padding:clamp(20px,3vw,40px) calc(var(--gr) + clamp(0px,2vw,24px)) 60px calc(var(--gl) + clamp(0px,2vw,24px));min-width:0}
@@ -321,9 +322,20 @@ footer .mark{width:40px;height:40px}
 .ad .demo-bar{background:var(--paper-2);padding:10px 14px;font-size:13px;color:#4a3e35;margin-bottom:18px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
 @media (max-width:900px){
   .ad .ad-shell{grid-template-columns:1fr}
-  .ad .side{position:sticky;top:0;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center;padding:10px calc(var(--gr) + 0px) 10px var(--gl);gap:4px;z-index:2}
-  .ad .side .brand{padding:0 6px 0 0}.ad .side .brand span{display:none}.ad .side .spacer,.ad .side .who{display:none}
-  .ad .side button,.ad .side a{width:auto;padding:9px 12px;font-size:13px}
+  /* small screens: a top bar with a menu button; the same sidebar slides in as a drawer */
+  .ad .ad-top{display:flex;position:sticky;top:0;z-index:3;align-items:center;gap:12px;padding:calc(8px + env(safe-area-inset-top,0px)) var(--gr) 8px var(--gl);background:var(--ink);color:var(--paper)}
+  .ad .ad-top b{flex:1;font:500 13px var(--f-sans);letter-spacing:.22em;text-transform:uppercase}
+  .ad .ad-top .mark{width:32px;height:32px;color:#c99b74}
+  .ad .menu-btn{position:relative;width:44px;height:44px;margin-left:-10px;display:grid;place-items:center;border:0;background:transparent;color:var(--paper);cursor:pointer}
+  .ad .burger,.ad .burger::before,.ad .burger::after{display:block;width:20px;height:1.5px;background:currentColor;position:relative}
+  .ad .burger::before,.ad .burger::after{content:"";position:absolute;left:0}.ad .burger::before{top:-6px}.ad .burger::after{top:6px}
+  .ad .menu-btn .badge{position:absolute;top:4px;right:2px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--vermilion);color:#fff;font:500 11px var(--f-sans);display:grid;place-items:center}
+  .ad .ad-scrim{display:block;position:fixed;inset:0;z-index:5;background:rgba(21,18,16,.45);opacity:0;pointer-events:none;transition:opacity .3s}
+  .ad .ad-scrim.on{opacity:1;pointer-events:auto}
+  .ad .side{position:fixed;z-index:6;top:0;left:0;bottom:0;height:100%;width:min(280px,82vw);padding-top:calc(16px + env(safe-area-inset-top,0px));transform:translateX(-102%);visibility:hidden;transition:transform .35s cubic-bezier(.3,.7,.2,1),visibility 0s .35s;overflow-y:auto}
+  .ad .side.open{transform:none;visibility:visible;transition:transform .35s cubic-bezier(.3,.7,.2,1)}
+  .ad .side .brand{position:relative}
+  .ad .side .close-side{display:grid;place-items:center;position:absolute;right:-4px;top:-6px;width:40px;height:40px;padding:0;justify-content:center;color:rgba(242,236,225,.7)}
   .ad .stats{grid-template-columns:1fr 1fr}
   .ad .tbl-wrap{display:none}.ad .cards{display:grid}
   .ad .x.ad-close{display:none}

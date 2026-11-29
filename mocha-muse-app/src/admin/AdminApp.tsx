@@ -26,6 +26,15 @@ export function AdminApp() {
   useEffect(() => store.watchSession(setSession), []);
   useEffect(() => { document.title = "Studio admin · Mocha Muse"; return () => { document.title = "Mocha Muse"; }; }, []);
   useEffect(() => { if (view === "team" && session && !session.owner) setView("orders"); }, [view, session]);
+  // small screens: the sidebar becomes a drawer opened from the menu button
+  const [menuOpen, setMenuOpen] = useState(false);
+  const menuBtn = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") { setMenuOpen(false); menuBtn.current?.focus(); } };
+    addEventListener("keydown", onKey); document.body.style.overflow = "hidden";
+    return () => { removeEventListener("keydown", onKey); document.body.style.overflow = ""; };
+  }, [menuOpen]);
 
   if (session === undefined) return <div className="ad"><p className="loading">Loading…</p></div>;
   if (!session) return <div className="ad"><Login onDone={() => toast("Signed in")} />{toastEl}</div>;
@@ -34,10 +43,20 @@ export function AdminApp() {
   return (
     <div className="ad">
       <div className="ad-shell">
-        <aside className="side">
-          <div className="brand"><span className="mark" aria-hidden="true" /><span>MOCHA MUSE</span></div>
+        <header className="ad-top">
+          <button ref={menuBtn} type="button" className="menu-btn" aria-label="Open menu" aria-expanded={menuOpen} aria-controls="adSide" onClick={() => setMenuOpen(true)}>
+            <span aria-hidden="true" className="burger" />
+            {newCount > 0 && <span className="badge" aria-label={`${newCount} new orders`}>{newCount}</span>}
+          </button>
+          <b>{tabs.find(([v]) => v === view)?.[1]}</b>
+          <span className="mark" aria-hidden="true" />
+        </header>
+        <div className={"ad-scrim" + (menuOpen ? " on" : "")} onClick={() => setMenuOpen(false)} aria-hidden="true" />
+        <aside className={"side" + (menuOpen ? " open" : "")} id="adSide">
+          <div className="brand"><span className="mark" aria-hidden="true" /><span>MOCHA MUSE</span>
+            <button type="button" className="close-side" aria-label="Close menu" onClick={() => { setMenuOpen(false); menuBtn.current?.focus(); }}>✕</button></div>
           {tabs.map(([v, l]) => (
-            <button key={v} type="button" aria-current={view === v ? "page" : undefined} onClick={() => setView(v)}>
+            <button key={v} type="button" aria-current={view === v ? "page" : undefined} onClick={() => { setView(v); setMenuOpen(false); }}>
               {l}{v === "orders" && newCount > 0 && <span className="badge" aria-label={`${newCount} new`}>{newCount}</span>}
             </button>
           ))}
