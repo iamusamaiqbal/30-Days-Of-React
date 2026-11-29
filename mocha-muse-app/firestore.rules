@@ -9,7 +9,7 @@ service cloud.firestore {
 
     // Studio owners: always admins, and the only accounts that can change the team. Must match OWNER_UIDS in src/lib/firebase.ts.
     function isOwner() { return signedIn() && request.auth.uid in [
-      "nSHXZzEjzrRZHyMMKeZJLOzuwLv1"
+      "mbAG1kGZqbNUVubHmvZbUfZaN0K2"
     ]; }
 
     function isAdmin() {

@@ -16,7 +16,7 @@ export const firebaseConfig = {
 /* Studio owners (Firebase Auth UIDs): always admins, and the only accounts that can change the team.
    Must match isOwner() in firestore.rules (a unit test checks they agree). */
 export const OWNER_UIDS: readonly string[] = [
-  "nSHXZzEjzrRZHyMMKeZJLOzuwLv1",
+  "mbAG1kGZqbNUVubHmvZbUfZaN0K2",
 ];
 export const isOwnerUid = (uid: string) => OWNER_UIDS.includes(uid);
 
