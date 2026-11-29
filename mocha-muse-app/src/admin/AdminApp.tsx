@@ -11,9 +11,10 @@ type View = "orders" | "products" | "team";
 const codeOf = (e: unknown) => (e as { code?: string })?.code ?? "";
 
 function useToast() {
-  const [msg, setMsg] = useState(""); const t = useRef(0);
-  const show = useCallback((m: string) => { setMsg(m); clearTimeout(t.current); t.current = window.setTimeout(() => setMsg(""), 2600); }, []);
-  const el = <div className={"toast" + (msg ? " on" : "")} role="status" aria-live="polite">{msg}</div>;
+  const [msg, setMsg] = useState(""); const [on, setOn] = useState(false); const t = useRef(0);
+  const show = useCallback((m: string) => { setMsg(m); setOn(true); clearTimeout(t.current); t.current = window.setTimeout(() => setOn(false), 2600); }, []);
+  // the text stays while the message fades out, so no empty box flashes
+  const el = <div className={"toast" + (on ? " on" : "")} role="status" aria-live="polite" aria-hidden={!on}>{msg}</div>;
   return [show, el] as const;
 }
 
